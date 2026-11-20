@@ -2959,5 +2959,516 @@ Therefore $\pi_{n_k} = (-1)^k$ doesn't converge.
     Parallelogram law is really our "geometry" here, in fact it can be shown that if a norm respects the Parallelogram law then it is an inner product norm.
 \end{remark}
 
+\begin{definition}
+    $H$ is a Hilbert space iff $H$ is an inner product space that is Banach w.r.t. the norm induced by the inner product.
+\end{definition}
+
+\begin{example}
+    $\ell^2(\F)$ is a Hilbert space, and $\ell^p(\F)$ is not a Hilbert space for $p\ne 2$.
+\end{example}
+
+\begin{proposition}
+    $V$ inner product space, then $\angles{\cdot, \cdot}$ is continuous.
+\end{proposition}
+
+\begin{proof}
+    Let $(x_n, y_n) \to (x,y) \in V \times V$, then 
+    \begin{align*}
+        \abs{\angles{x_n, y_n} - \angles{x, y}} &= \abs{\angles{x_n, y_n} - \angles{x, y_n}} + \abs{\angles{x, y_n} - \angles{x, y}} \\
+        &= \abs{\angles{x_n - x, y_n}} + \abs{\angles{x, y_n - y}} \\
+        &\le \norm{x_n - x} \cdot \norm{y_n} + \norm{x} + \norm{y_n - y}
+    \end{align*}
+\end{proof}
+
+\begin{corollary}
+    Let $D$ be a dense subset of an inner product space $V$, assume $\angles{x, y} = 0 \ \forall y \in D$, then $x = 0$. 
+\end{corollary}
+
+\begin{proof}
+    by continuity of the map $y \to \angles{x, y}$ which is continuous and zero on a dense subset, so $0$ everywhere.
+\end{proof}
+
+\begin{proposition}
+    Given $H$ a Hilbert space and $\set{v_n}$ orthogonal s.t. $\sum_{n=1}^\infty \norm{v_n}^2 < \infty$, therefore 
+    $\sum_{n=1}^\infty v_n$. Moreover 
+    $$\norm{\sum_{n=1}^\infty v_n}^2 = \sum_{n=1}^\infty \norm{v_n}^2$$
+\end{proposition}
+
+\begin{proof}
+    Let $s_n = \sum_{k=1}^n v_k$, for $m > n$ we have that 
+    \begin{align*}
+        \norm{s_n - s_m}^2 &= \norm{\sum_{k=n+1}^m v_k}^2 \\
+        &= \sum_{k=n+1}^{m} \norm{v_k}^2
+    \end{align*}
+    by Pythagorean theorem. But $\sum_{n=1}^\infty \norm{v_n}^2 < \infty$ by the Cauchy criterion. 
+    Therefore $s_n$ is Cauchy in $H$, therefore it converges. On the other hand, 
+    \begin{align*}
+        \norm{\sum_{n=1}^N v_n}^2 &= \sum_{n=1}^N \norm{v_n}^2
+    \end{align*}
+    Letting $n \to \infty$, by continuity of the norm we have that 
+    $$\norm{\sum_{n=1}^\infty v_n}^2 = \sum_{n=1}^\infty \norm{v_n}^2$$
+\end{proof}
+
+\begin{definition}
+    Given a Hilbert space $H$, a Hilbert basis is a countable orthonormal set $S = \set{e_n}_{n \in \N}$ s.t. 
+    $\overline{\operatorname{Span} S} = H$.  
+\end{definition}
+
+\begin{remark}
+    Notice that if $H$ has a Hilbert basis, then $H$ is separable.
+\end{remark}
+
+\begin{theorem}
+    Given a Hilbert space $H$ and $S = \set{e_n}$ a Hilbert base. Then for every $x \in H$ we have 
+    $$x = \sum_{n=1}^\infty  \angles{x_n, e_n} e_n$$
+    and 
+    $$\norm{x} = \sum_{n=1}^\infty \abs{\angles{x, e_n}^2}$$
+    Conversely if $(\alpha_1, \alpha_2, \cdots) \in \ell^2(\F)$ then $\sum_{n=1}^\infty \alpha_n e_n$ converges (say to $x$) and $\alpha_n = \angles{x, e_n}$.
+\end{theorem}
+
+\begin{proof}
+    For every $N$ we have that 
+    \begin{align*}
+        \sum_{n=1}^N \norm{\angles{x, e_n} e_n}^2 &= \sum_{n=1}^N \abs{\angles{x, e_n}}^2 \\
+        &\le \norm{x}^2
+    \end{align*} 
+    Therefore $\sum_{n=1}^\infty \norm{\angles{x, e_n} e_n}^2$ converges. Then $\sum_{n=1}^\infty \angles{x, e_n} e_n$ converges.
+    Now 
+    \begin{align*}
+        x &= \sum_{n=1}^\infty \angles{x, e_n} + x - \sum_{n=1}^\infty \angles{x ,e_n} e_n \\
+    \end{align*}
+    But 
+    \begin{align*}
+        \angles{x  -\sum_{n=1}^\infty \angles{x, e_n} e_n, e_i} &= \angles{x, e_i} - \angles{\sum_{n=1}^\infty \angles{x, e_n} e_n, e_i} \\
+        &= \angles{x, e_i} - \sum_{n=1}^\infty \angles{\angles{x, e_n}e_n, e_i} \\
+        &= 0
+    \end{align*}
+    Therefore 
+    $$x = \sum_{n=1}^\infty \angles{x, e_n} e_n$$
+    So by the above 
+    \begin{align*}
+        \norm{x}^2 &= \sum_{n=1}^\infty \norm{\angles{x, e_n}e_n}^2 \\
+        &= \sum_{n=1}^\infty \abs{\angles{x, e_n}}^2
+    \end{align*}
+
+    Conversely let $\alpha \in \ell^2(\F)$, then 
+    $$\sum_{n=1}^\infty \abs{\alpha_n}^2 = \sum_{n=1}^\infty \norm{\alpha_n e_n}^2 < \infty$$
+    Therefore $\sum_{n=1}^\infty \alpha_n e_n$ converges to $x$, so 
+    $$x = \sum_{n=1}^\infty \alpha_n e_n$$
+    Therefore by continuity
+    $$\angles{x, e_i} = \alpha_i$$
+\end{proof}
+
+\begin{theorem}
+    Given $H$ a Hilbert space (infinite dimensional), then $H$ is separable iff $H$ has a Hilbert basis.
+\end{theorem}
+
+\begin{proof}
+    \begin{itemize}
+        \item[$\impliedby$] Easy. 
+        \item[$\implies$] $H$ is separable, then $H$ has a countable dense set $D = \set{v_1, v_2, \cdots}$. Let 
+        $$D_{n +1} = \begin{cases}
+            D_n \cup \set{v_{n+1}} \quad& v_{n+1} \not\in \Span D_n \\
+            D_n \quad& \text{o.w.}
+        \end{cases}$$
+        So that we can construct $\tilde{D} = \set{u_1, u_2, \cdots}$ to be a linearly subset of $D$ with $\Span \tilde{D} = \Span D$. 
+        Do Gram-Schmidt to orthonormalize $\tilde{D}$.  
+    \end{itemize}
+\end{proof}
+
+\begin{definition}
+    $T \colon H_1 \to H_2$ is called a Hilbert isomorphism if it preserves $T$ is an isomorphism that preserves angles. i.e. 
+    $$\angles{Tx_1, Tx_2} = \angles{x_1, x_2}$$
+    In particular, $T$ is an isometry.
+\end{definition}
+
+\begin{theorem}
+    If $H$ is a separable Hilbert space over $\F$, then $H \cong_H \ell^2(\F)$. 
+\end{theorem}
+
+\begin{proof}
+    Let $S = \set{e_n}$ be a Hilbert basis and define 
+    $$T \colon H \to \ell^2(\F), \quad x \to (\angles{x, e_1}, \angles{x,e_2}, \cdots)$$
+\end{proof}
+
+\begin{remark}
+    If $H$ is not separable, you can construct an uncountable set $\set{e_\alpha}_{\alpha \in I}$ with $\overline{\Span \set{e_\alpha}} = H$ using Zorn's Lemma. 
+    Then we define 
+    $$\ell^2(I) := \set{x \colon I \to \F; \ \sup_{\substack{F \subseteq I \\ F \text{ finite}}} \sum_{j \in F} \abs{x_j}^2 < \infty}$$
+    Then 
+    $$H \cong \ell^2(I)$$ 
+\end{remark}
+
+\begin{proposition}
+    $H$ Hilbert space and $M$ closed subspace of $H$ with $x_0 \not\in M$. Then $\exists m_0 \in M$ s.t. 
+    $$d(x_0, M) = \norm{x_0 - m_0}$$
+    Moreover, this $m_0$ is unique. We call $m_0$ the orthogonal projection of $x_0$ into $M$. 
+\end{proposition}
+
+\begin{proof}
+    There exists a sequence $m_k$ in $M$ s.t. $\norm{x_0 - m_k} \to d(x_0, M)$. It is enough to show that $m_k$ is Cauchy, take 
+    \begin{align*}
+        \norm{m_k - m_\ell}^2 &= \norm{(m_k - x_0) + (x_0 - m_\ell)}^2 \\
+        &= 2\norm{m_k - x_0}^2 + 2 \norm{x_0 - m_\ell}^2 - \norm{m_k + m_\ell - 2x_0}^2 \\
+        &= 2 \norm{x_0 - m_k}^2 + 2 \norm{x_0 - m_\ell}^2 - 4 \norm{x_0 - \frac{m_k + m_\ell}{2}}^2 \\
+        &\le 2 \norm{x_0 - m_k}^2 + 2 \norm{x_0 - m_\ell}^2 - 4 d(x_0, M)^2 
+    \end{align*}
+    Taking the limit as $k \to \infty$ and $\ell \to \infty$ we get that 
+    $$\norm{m_k - m_\ell}^2 \to 0$$
+    Therefore $\exists L$ s.t. $\forall k, l \ge L$ we have 
+    $$\norm{m_k - m_\ell} < \varepsilon$$
+    Hence $m_k$ is Cauchy, then converges to $m_0$. Since $M$ is closed, we have that $m_0 \in M$. 
+
+    Suppose that $\exists m_0, m_1$ s.t. $\norm{x_0 - m_0} = \norm{x_0 - m_1} = d(x_0, M)$. Consider 
+    \begin{align*}
+        \norm{m_0 - m_1}^2 &\le 2\norm{x_0 - m_0}^2 + 2 \norm{x_0 - m_1}^2 - 4 d(x_0, M)^2 \\
+        &\le 0 
+    \end{align*}
+    Hence $m_0 = m_1$. 
+\end{proof}
+
+\begin{definition}
+    $H$ an inner product space and $A \subseteq H$ subset, define the orthogonal space 
+    $$A^{\perp_H} = \set{x \in H \colon \angles{x, a} = 0, \ \forall a \in A}$$
+\end{definition}
+
+\begin{remark}
+    $A^{\perp_H}$ is a closed subspace of $H$, this is because of the linearity and continuity of the inner product.  
+\end{remark}
+
+\begin{theorem}
+    $H$ Hilbert space and $M$ closed subspace of $H$. Then $H = M \oplus M^{\perp_H}$. In other words, 
+    for every $x \in H$, there exists a unique $m \in M$ and $m' \in M^{\perp_H}$ s.t. 
+    $$x = m + m'$$
+\end{theorem}
+
+\begin{proof}
+    Take $m \in M \cap M^\perp$, then 
+    $$\norm{m}^2 = \angles{m, m} = 0 \implies m = 0$$
+    Therefore $M \cap M^\perp = \set{0}$. 
+
+    Now take $x_0 \in H$ and let $m_0$ be the orthogonal projection of $x_0$ into $M$. So we have that 
+    $$\norm{x_0 - m_0} = d(x_0, M)$$
+    We want to prove that $x_0 - m_0 \in M^\perp$. Notice that for every $t \in \F$ we have that 
+    \begin{align*}
+        \norm{x_0 - (m_0 + tm)}^2 &\ge \norm{x_0 - m_0}^2 \\
+        \norm{x_0 - m_0 - tm}^2 &\ge \norm{x_0 - m_0}^2 \\
+        \norm{x_0 - m_0}^2 + \abs{t}^2 \norm{m}^2 - 2 \Re (\angles{x_0 - m_0, tm}) &\ge \norm{x_0 - m_0}^2 \\
+        2 \Re (\overline{t} \angles{x_0 - m_0, m}) \le \abs{t}^2 \norm{m}^2
+    \end{align*}
+    Suppose that $\angles{x_0 - m_0, m} \ne 0$. Take $t = \frac{\angles{x_0 - m_0, m}}{n \abs{\angles{x_0 - m_0, m}}}$, we get that $\forall n \in \N$
+    \begin{align*}
+        2 \frac{\abs{\angles{x_0 - m_0, m}}}{n} &\le \frac{1}{n^2} \norm{m}^2 \\
+        \abs{\angles{x_0 - m_0, m} }&\le \frac{1}{2n} \norm{m}^2
+    \end{align*} 
+    Contradiction.
+\end{proof}
+
+\begin{definition}
+    $H$ Hilbert space and $M$ closed subspace of $H$. We can define the orthogonal projection map $P_M \colon H \to H$ defined as follows: 
+    For $x\in H,\ x = m + m'$ where $m \in M$ and $m \in M^{\perp_H}$ then 
+    $$P_M(x) = m$$
+\end{definition}
+
+\begin{remark}
+    Clearly $P_M$ is linear. It is also bounded by Pythagorean theorem, write $x = m+m'$ then 
+    $$\norm{x}^2 = \norm{m}^2 + \norm{m'}^2$$
+    In general, we get that 
+    $$\norm{P_M x - P_M y} \le \norm{x-y}$$
+    Moreover $\ker P_M =  M^\perp$ and $\operatorname{Range} P_M = M$, so we can write 
+    $$H = \operatorname{Range}P_M \oplus \ker P_M$$
+    Also $P_M^2 = P_M$ and 
+    \begin{align*}
+        \angles{P_M x, y} &= \angles{m_1, m_2 + m_2'} \\
+        &= \angles{m_1, m_2} \\
+        &= \angles{m_1 + m_1', m_2} \\
+        &= \angles{x, P_M y}
+    \end{align*}
+    We say that $P_M$ is self adjoint.
+\end{remark}
+
+\begin{theorem}[Riesz Representation theorem]
+    $H$ Hilbert space, $f \in H^*$ then there exists a unique $y \in H$ s.t. 
+    $$f(x) = \angles{x, y}, \quad \forall x \in H$$
+    Moreover 
+    $$\norm{f}_* = \norm{y}$$
+\end{theorem}
+
+\begin{remark}
+    The above implies: 
+    \begin{itemize}
+        \item Hahn-Banach for Hilbert spaces. 
+        \item Hilbert spaces are reflexive. 
+        \item $H^*$ is Hilbert when $H$ is Hilbert, and if we consider 
+        $$\varphi \colon H \to H^*, \ y \to (x \to \angles{x, y})$$
+        With 
+        \begin{align*}
+            \varphi(y_1 + \alpha y_2) (x) &= \angles{x, y_1 + \alpha y_2} \\
+            &= \angles{x, y_1} + \overline{\alpha} \angles{x, y_2} \\
+            &= \varphi(y_1) + \overline{\alpha} \varphi(y_2)
+        \end{align*}
+        From Riesz, this map is a bijective isometry. With 
+        $$\angles{f, g}_{H^*} = \overline{\angles{\varphi^{-1}(f), \varphi^{-1}(g)}_H}$$
+    \end{itemize}
+\end{remark}
+
+\begin{proof}
+    Take $\ell_y(x) = \angles{x, y}$ which is linear. With 
+    $$\abs{\ell_y(x)} = \abs{\angles{x, y}} \le \norm{x} \norm{y}$$
+    Hence 
+    $$\norm{\ell_y} \le \norm{y}$$
+    For $y$ with $\norm{y} =1$ take $x = y$ we get that 
+    $$\norm{\ell_y} = \norm{y}$$
+    Now take $f \in H^*$, if $f = 0$ then $y = 0$. If $f \ne 0$, then 
+    $$\ker f \subsetneq H$$
+    With $\ker f$ is closed, with $H = (\ker f) \oplus (\ker f)^{\perp_H}$ where 
+    $(\ker f)^\perp$ is not zero. Take $z \in (\ker f)^\perp$ and $z \ne 0$, so $z \not\in \ker f$. Then 
+    \begin{align*}
+        f(x - \frac{f(x)}{f(z)} z) = 0 
+    \end{align*}
+    Therefore $x - \frac{f(x)}{f(z)} z \in \ker f$, therefore 
+    \begin{align*}
+        \angles{x - \frac{f(x)}{f(z)}z , z} &= 0 \\
+        \angles{x, z} - \frac{f(x)}{f(z)} \norm{z}^2 = 0 \\
+        f(x) &= \frac{f(z)}{\norm{z}^2} \angles{x, z} \\
+        &= \angles{x, \frac{f(z)}{\norm{z}^2} z}
+    \end{align*} 
+\end{proof}
+
+\textbf{Notation.} We denote the canonical map 
+$$\varphi \colon H \to H^*, \quad \varphi(y) = x \to \angles{x, y}$$
+We have that $\varphi$ is a bijective isometry. 
+
+\subsection{Adjoint Operator} 
+
+%TODO Change X to \star 
+\begin{definition}
+    $H_1, H_2$ Hilbert spaces and we have the map $T \colon H_1 \to H_2$ a bounded linear map. 
+    The Hilbert adjoint operator is a map 
+    $$T^x \colon H_2 \to H_1$$
+    s.t. $\angles{Tx, y}_{H_2} = \angles{x, T^X y}_{H_1}$ for all $x \in H_1$ and $y \in H_2$. 
+\end{definition}
+
+For the moment, assume that such a map exists, then 
+\begin{enumerate}
+    \item \textbf{It is unique.} Suppose that $\exists T_1, T_2$ s.t. 
+    $$\angles{Tx, y} = \angles{x, T_1y} = \angles{x, T_2 y}, \quad \forall x \in H_1, \ y \in H_2$$
+    This means that 
+    $$\angles{x, (T_1 - T_2) y} = 0, \quad \forall x \in H_1, \ \forall y \in H_2$$
+    Then 
+    $$T_1 - T_2 = 0$$
+
+    \item \textbf{It is linear} Let $y_1, y_2 \in H_2$ and $\alpha \in \F$, then 
+    \begin{align*}
+        \angles{Tx, y_1 + \alpha y_2} &= \angles{x, T^x (y_1 + \alpha y_2)} \\
+        \angles{Tx, y_1} + \overline{\alpha} \angles{Tx, y_2} &= \angles{x, T^x (y_1 + \alpha y_2)} \\
+        \angles{x, T^X y_1} + \overline{\alpha} \angles{x, T^X y_2} &= \angles{x, T^x (y_1 + \alpha y_2)}\\ 
+        \angles{x, T^X y + \alpha T^X y} &= \angles{x, T^x (y_1 + \alpha y_2)}
+    \end{align*}
+    
+    \item \textbf{It is bounded.} Moreover 
+    $$\norm{T^X} = \norm{T}$$
+    \begin{align*}
+        \angles{T^Xy, T^X y} &= \angles{T T^X y, y} \\
+        \norm{T^X y}^2 &\le \norm{TT^X y} \cdot \norm{y}\\
+        &\le \norm{T} \cdot \norm{T^x y} \cdot \norm{y} 
+    \end{align*}
+    Therefore 
+    $$\norm{T^x y} \le \norm{T} \cdot \norm{y}$$
+    Therefore $T^X$ is bounded with 
+    $$\norm{T^X} \le \norm{T}$$
+    Notice that by uniqueness we get that 
+    $$T^{XX} = T$$
+    Therefore 
+    $$\norm{T} = \norm{T^{XX}} \le \norm{T^X}$$
+    Hence 
+    $$\norm{T} = \norm{T^X}$$
+
+    \item $(S + T)^X = S^X + T^X$, $(\alpha S)^X$, $(S \circ T)^X = T^X \circ S^X$, $(T^X )^{-1}= (T^{-1})^X$, 
+    $\operatorname{id}^X = \operatorname{id}$.
+\end{enumerate}
+
+It remains to show that the Hilbert adjoint exists. 
+
+\begin{proposition}
+    The Hilbert adjoint exists.
+\end{proposition}
+
+\begin{proof}
+    draw the diagram with the $T^* \colon H_2^* \to H_1^*$ and $\varphi_1 \colon H_1 \to H_1^*$ (same for 2) obtained by Riesz Representation theorem.
+
+    We claim that 
+    $$T^X = \varphi_1^{-1} \circ T^* \circ \varphi_2$$
+    Need to show the inner product property, take $x \in H_1$ and $y \in H_2$, then 
+    \begin{align*}
+        \angles{Tx, y} &= \ell_y(Tx) \\
+        &= \varphi_2(y) (Tx) \\
+        &= T^* (\varphi_2(y)) (x) \\
+        \\
+        \angle{x, z} &= \ell_z (x) \\
+        &= \varphi_1(z) (x) \\
+        \\
+        \angles{x, \varphi_1^{-1} \circ T^* \circ \varphi_2 (y)} &= T^* (\varphi_2(y)) (x)
+    \end{align*}
+    as desired.
+\end{proof}
+
+\begin{definition}
+    $H$ Hilbert space, and $T \colon H \to H$ bounded linear Transformation. We say that $T$ is self-adjoint iff 
+    $$T^X = T$$
+    i.e. $\forall x, y \in H$ we have 
+    $$\angles{Tx, y} = \angles{x, Ty}$$ 
+\end{definition}
+
+\begin{example}
+    $\operatorname{Id}, \ 0, P$. 
+\end{example}
+
+\begin{theorem}
+    If $T \colon H \to H$ is self-adjoint, then $\angles{Tx, x} \in \R, \ \forall x \in H$ and  
+    $$\norm{T} = \sup_{\norm{x} = 1} \abs{\angles{Tx, x}}$$
+\end{theorem}
+
+\begin{remark}
+    $A$ is an $n \times n$ symmetric matrix over $\R$, then by the spectral theorem it has $n$-real eigenvalues and we can form an orthonormal 
+    basis of $\R^n$ from the corresponding eigenvectors.
+    So if we have this basis $S = \set{v_1, \cdots, v_n}$ and $x \in \R^n$, then 
+    $$x = r_1 v_1 + \cdots + r_n v_n \implies Ax = \lambda_1 r_1 v_1 + \cdots + \lambda_n r_n v_n$$
+    Therefore 
+    $$\angles{Ax, x} = \lambda_1 r_1^2 + \cdots + \lambda_n r_n^2$$
+    Hence if $\norm{x} = 1$ we have that $r_1^2 + \cdots + r_n^2 = 1$, therefore
+    $$\sup_{\norm{x} = 1} \angles{\angles{Ax, x}} = \max_{1 \le i \le n} \abs{\lambda_i}$$
+\end{remark}
+
+\begin{proof}
+    $T$ is self-adjoint, therefore 
+    $$\angles{Tx, x} = \angles{x, Tx} = \overline{\angles{Tx, x}}$$
+    Therefore $\angles{Tx, x}$ is real.  
+
+    Now 
+    $$\angles{Tx, x} \le \norm{Tx} \cdot \norm{x} \le \norm{T} \norm{x}^2$$
+    if $\norm{x} = 1$ we have that 
+    \begin{align*}
+        \abs{\angles{Tx, x}} &\le \norm{T} \\
+        \sup_{\substack{x \in H \\ \norm{x} = 1}} \abs{\angles{Tx, x}} &\le \norm{T}
+    \end{align*}
+
+    Now take $x, y \in H$ we have 
+    \begin{align*}
+        \angles{T(x+y), x+y} &= \angles{Tx, x} + \angles{Tx, y} + \angles{Ty, x} + \angles{Ty, y} \\
+        &= \angles{Tx, x} + \angles{Tx, y} + \angles{y, Tx} + \angles{Ty, y} \\
+        &= \angles{Tx, x} + 2 \Re \angles{Tx, y} + \angles{Ty, y} \\
+        \\
+        \angles{T(x-y), x-y} &= \angles{Tx, x} - 2\Re \angles{Tx, y} + \angles{Ty, y}\\
+        \\
+        4 \Re \angles{Tx, y} &= \angles{T(x+y), x+y} - \angles{T(x-y), x-y}
+    \end{align*}
+    Now take $M = \sup_{\norm{x} = 1} \abs{\angles{Tx, x}}$, we showed that $M \le \norm{T}$. 
+    Now for all $z \in H$ we have 
+    $$\abs{\angles{Tz, z}} \le M \norm{z}^2$$
+    Therefore 
+    \begin{align*}
+        4 \Re \left(\angles{Tx, y}\right) &\le M \left(\norm{x+y}^2 + \angles{x-y}^2\right) \\
+        &\le 2M \left(\norm{x}^2 + \norm{y}^2\right) \\
+        \Re \angles{Tx, y} &\le \frac{M}{2} \left(\norm{x}^2 + \norm{y}^2\right) 
+    \end{align*}
+    Take $x$ with $\norm{x} = 1$ and $Tx \ne 0$, and let $y = \frac{Tx}{\norm{Tx}}$ we have 
+    \begin{align*}
+        \Re \angles{Tx, Tx} &\le M \norm{Tx}  \\
+        \norm{Tx} \le M
+    \end{align*}
+    Hence $\norm{T} \le M$.
+\end{proof} 
+
+\section*{Compact operator}
+
+\begin{definition}
+    $(X, \tau)$ topological space and $K \subseteq X$ is pre-compact iff $\overline{K}$ is compact. 
+\end{definition}
+
+\begin{proposition}
+    $(X, d)$ metric space, and $K \subseteq X$ is pre-compact $\iff$ every sequence in $K$ has a convergent subsequence in $X$. 
+\end{proposition}
+
+\begin{proof}
+    \begin{itemize}
+        \item[$\implies$] $K$ is precompact so $\overline{K}$ is compact and hence sequentially compact. 
+        \item[$\impliedby$] Let $x_n$ be a sequence in $\overline{K}$ we want to show that it has a convergent subsequence, then $\exists y_n \in K$ s.t. 
+        $$d(x_n, y_n) < 1/n$$
+        Now $y_n$ has a convergent subsequence $y_{n_k}$ that converges to some $y_0$. Clearly $y_0 \in \overline{K}$, and clearly $x_{n_k} \to y_0$.
+    \end{itemize}
+\end{proof}
+
+\begin{proposition}
+    $(X, d)$ metric space. Then $K \subseteq X$ is pre-compact $\iff$ $K$ is totally bounded.
+\end{proposition}
+
+\begin{proof}
+    ok.
+\end{proof}
+
+\begin{proposition}
+    If $(V, \norm{\cdot})$ is a finite dimensional space, then $K$ is pre-compact $\iff$ $K$ is bounded. 
+\end{proposition}
+
+\begin{definition}
+    $V, W$ normed spaces, and $T \colon V \to W$ a linear map. We say that $T$ is compact iff $T(S_V)$ is pre-compact. 
+    i.e. $\overline{T(S_V)}$ is compact.    
+
+    We denote by $K(V, W)$ the set of compact operators from $V$ to $W$. 
+\end{definition}
+
+\begin{remark}
+    The following are equivalent: 
+    \begin{enumerate}[label = \roman*)]
+        \item $T \in K(V, W)$
+        \item $T(E)$ is pre-compact for every $E \subseteq V$ bounded. 
+        \item For every bounded sequence $x_n$ in $V$, $Tx_n$ as a convergent subsequence.
+    \end{enumerate}
+\end{remark}
+
+\begin{proof}
+    \begin{itemize}
+        \item[$(i) \implies (ii)$] $E$ is bounded, then $\norm{x} \le M \ \forall x \in E$ i.e. 
+        $$E \subseteq M S_V$$
+        So $\overline{T(E)} \subseteq M \overline{T(S_V)}$, so $\overline{T(E)}$ is compact. 
+        \item[$(ii) \implies (iii)$] $x_n$ is bounded, therefore $E = \set{x_n}$ is bounded. Then $T(E) = \set{Tx_n}$ 
+        is pre-compact,  hence $Tx_n$ has a convergent subsequence.
+        \item[$(iii) \implies (i)$] We want to show that $T(S_V)$ is pre-compact. Take $Tx_n$ a sequence in $T(S_V)$, i.e. $x_n$ is bounded (sequence in $S_V$) and 
+        hence $Tx_n$ has a convergent subsequence.
+    \end{itemize}
+\end{proof}
+
+\begin{theorem}
+    $K(V,W)$ is a subspace of $B(V, W)$. Moreover, if $W$ is complete then $K(V, W)$ is complete.
+\end{theorem}
+
+\begin{proof}
+    First we show that $K(V, W) \subseteq B(V, W)$. Indeed, we have that $\overline{T(S_V)}$ is compact and hence bounded.
+    So $T(S_V)$ is bounded and $\exists M$ s.t. $\norm{Tx} \le M \ \forall x$ with $\norm{x} < 1$. Done. 
+
+    Second we show that $K(V, W)$ is a subspace. Clearly $0$ is a compact map. Also let $T_1, \ T_2 \in K(V, W)$ and $\alpha \in \F$. 
+    \begin{align*}
+        (T_1 + \alpha T_2) (S_V) &\subseteq T_1(S_V) + \alpha T_2(S_V) \\
+        &\subseteq \overline{T_1(S_V)} + \alpha \overline{T_2(S_V)} 
+    \end{align*}
+    But $\overline{T_1(S_V)} + \alpha \overline{T_2(S_V)}$ is compact. Therefore $\overline{T_1 + \alpha T_2 (S_V)}$ is compact.
+    
+    $K(V, W)$ is closed if $W$ Banach. Let $T_n$ be a sequence in $K(V, W)$ s.t. $T_n$ converges to $T$ where $T \in B(V, W)$. NTS that $T \in K(V, W)$, 
+    i.e. that $\overline{T(S_V)}$ is compact in $W$, so it is enough to show that $T(S_V)$ is totally bounded. Let $\varepsilon > 0$, since $T_n \to T$, $\exists N$ s.t. 
+    $$\norm{T_N - T} < \varepsilon/2$$
+    i.e. 
+    $$\norm{T_Nx - Tx} < \varepsilon/2, \quad \forall x \in S_V$$
+    but $T_N$ is compact, so $T_N(S_V)$ so it is totally bounded. So $T_N S_V \subseteq B(w_1, \varepsilon/2) \cup \cdots \cup B(w_k, \varepsilon/2)$, 
+    so 
+    $$TS_V \subseteq B(w_1, \varepsilon) \cup \cdots \cup B(w_k, \varepsilon)$$
+    So $T(S_V)$ is totally bounded. 
+\end{proof}
+
+\begin{remark}
+    Suppose $T \colon V \to W$ bounded with $\operatorname{Range} (T)$ finite dimensional. We say that $T$ has finite rank. 
+    Then clearly $T(S_V) \subseteq \operatorname{Range}(T)$, closed so $\overline{T(S_V)} \subseteq \operatorname{Range}(T)$. 
+    So $\overline{T(S_V)}$ is closed and bounded in a finite dimensional space so it is compact and hence $T$ is compact. 
+\end{remark}
 
 \end{document}
