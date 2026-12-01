@@ -1069,7 +1069,7 @@ We then have the following:
     $$d(x, M) = \inf_{m \in M} \norm{x-m} \ge \alpha$$
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}\label{unit sphere compact iff finite dim}
     $(V, \norm{\cdot})$ normed space, the closed unit sphere in $V$ is compact iff $V$ is finite dimensional.
 \end{theorem}
 
@@ -2885,7 +2885,7 @@ Therefore $\pi_{n_k} = (-1)^k$ doesn't converge.
     Take the sum of both.
 \end{proof}
 
-\begin{proposition}[Pythagorian Theorem]
+\begin{proposition}[Pythagorean Theorem]
     If $x, y$ are orthogonal, then 
     $$\norm{x + y}^2 = \norm{x} + \norm{y}$$
     Recursively, if $S = \set{x_1, \cdots, x_N}$ is an orthogonal set, then 
@@ -2903,7 +2903,7 @@ Therefore $\pi_{n_k} = (-1)^k$ doesn't converge.
 \begin{proof}
     Write 
     $$x = \sum_{n=1}^N \angles{x, x_n} x_n + (x - \sum_{n=1}^N \angles{x, x_n} x_n)$$
-    verify that these are orthogonal, apply Pythagorian theorem twice. 
+    verify that these are orthogonal, apply Pythagorean theorem twice. 
 \end{proof}
 
 \begin{corollary}[Cauchy Schwartz]
@@ -3471,4 +3471,195 @@ It remains to show that the Hilbert adjoint exists.
     So $\overline{T(S_V)}$ is closed and bounded in a finite dimensional space so it is compact and hence $T$ is compact. 
 \end{remark}
 
+\section{Compact Operators}
+\begin{theorem}[Fredholm Alternative]
+   Let $V$ be a normed vector space, $T\in K(V,V)$. Then,
+   \begin{enumerate}[label=\arabic*)]
+    \item $N(I-T)$ is finite dimensional, and there exists $C>0$ such that
+        \[d(x,N(I-T))\leq C\|x-Tx\|.\]
+    \item $R(I-T)$ is closed. In fact
+        \begin{align*}
+            R(I-T) &= {}^\perp N(I-T^*)\\
+                &= \{x\in V:f(x) = 0 \quad\forall f\in N(I-T^*)\}\\
+                &= \{x\in V: f(x) = 0  \quad\forall f s.t. (I-T^*)f = 0\}.
+        \end{align*}
+    \item $I-T$ is injective $\iff$ $I - T$ is surjective. In this case, $(I-T)^{-1}\in B(V,W)$
+    \item $\dim(N(I-T))= \dim(N(I-T^*))$
+   \end{enumerate}
+
+   \begin{proof}\mbox{}\par\nobreak
+    \begin{enumerate}[label=\arabic*)]
+        \item $N(I-T)$ is finite dimensional, and there exists $C>0$ such that $d(x,N(I-T))\leq C\norm{x-Tx}.$
+            \begin{align*}
+                S_{N(I-T)} &=\{x\in N(I-T): \|x\|\leq 1\}\\
+                &=S_V\cap N(I-T) \quad\rlap{ and is therefore closed.}
+            \end{align*}
+            Now let $x\in N(I-T).$
+            \begin{align*}
+                Ix-Tx = 0 &\Rightarrow Tx = x\\
+                &\Rightarrow x\in T(N(I-T))\\
+                &\Rightarrow S_{N(I-T)}\subseteq T(S_{N(I-T)}) \subseteq \overline{T(S_{V})} \quad\rlap{compact}\\
+                &\Rightarrow S_{N(I-T)} \text{ is compact, and thus $N(I-T)$ is finite dimensional by \ref{unit sphere compact iff finite dim}.}
+            \end{align*}
+            Recall that, by homework 4 ex 1, since $N(I-T)$ is finite dimensional, there exists $p_x\in N(I-T)$ such that $\norm{x-p_x}=d(x,N(I-T)).$\par
+            \textbf{Case:} $\norm{x-Tx}=1$\\
+            We prove, by contradiction, that there exists a $C>0$ such that 
+            \[d(x,N(I-T))\leq C\quad\forall x\in V \;s.t. \; \norm{x-Tx}=1.\]
+            Suppose not. Then, there exists a sequence $x_n\in V$ such that $\norm{x_n-Tx_n}=1$ and $d_n=d(x_n,N(I-T))\to\infty.$ Let $p_n\in N(I-T)$ such that $\norm{x_n-p_n}=d_n,$ and let $z_n=\dfrac{x_n-p_n}{\norm{x_n-p_n}}$. Since $z_n$ is bounded, and $T$ is compact, there exists a subsequence $z_{n_k}$ such that $Tz_{n_k}$ converges to some $q_0.$
+            \begin{align*}
+                z_{n_k}-T_{n_k}&=\frac{1}{\norm{x_{n_k}-p_{n_k}}}\left(x_{n_k}-p_{n_k} - T(x_{n_k}-p_{n_k})\right)\\
+                &=\frac{x_{n_k} - T_{n_k}}{\norm{x_{n_k} - p_{n_k}}},
+            \end{align*}
+            and thus $\norm{z_{n_k} -T_{n_k}}=\frac{1}{d_{n_k}}\to 0$, and since $Tz_{n_k}\to q_0$, we also have $z_{n_k}\to q_0.$ Therefore, $q_0=Tq_0$, which gives us $q_0\in N(I-T).$ Note however that
+            \begin{align*}
+                \norm{z_n-q_0} &= \left\|\frac{x_n-p_n}{\norm{x_n-p_n}}-q_0\right\|\\
+                &= \left\|\frac{x_n-(p_n+q_0\norm{x_n-p_n})}{\norm{x_n-p_}}\right\|\\
+                &\geq \frac{d_n}{\norm{x_n-p_n}}=1 \quad\forall n\in\N,
+            \end{align*}
+            which contradicts the fact that $z_{n_k}\to q_0.$ Therefore, there must exist some $C>0$ such that 
+            \[d(x,N(I-T))\leq C\norm{x-Tx}\]
+            for all $x$ such that $\norm{x-Tx}=1.$\\
+            \textbf{Case:} $\norm{x-Tx}=0$\\
+            Then, $x\in N(I-T)$ and so $d(x,N(I-T))=0.$\\
+            \textbf{General Case:}\\
+            Let $x\in V$ such that $x\neq Tx.$ Then, 
+            \[\left\| \frac{x}{\norm{x-Tx}}-T\left(\frac{x}{\norm{x-Tx}} \right)\right\|=1.\]
+            But we know there exists $p\in N(I-T)$ such that
+            \[\left\|\frac{x}{\norm{x-Tx}}-p \right\| = d\left(\frac{x}{\norm{x-Tx}},N(I-T) \right)\leq C,\]
+            and thus 
+            \[d(x,N(I-T))\leq \norm{x - p\norm{x-Tx}}\leq C\norm{x-Tx}.\]
+            \item $R(I-T)$ is closed and $R(I-T) = {}^\perp N(I-T^*)$.\\
+            Let $z_n$ be a sequence in $R(I-T)$ converging to a $z_0\in V.$ Then, there exists $x_n\in V$ such that $z_n=x_n-Tx_n.$ There exists $p_n\in N(I-T)$ such that
+            \begin{align*}
+                \norm{x_n-p_n} = d(x_n,N(I-T)) &\leq C\norm{x_n-Tx_n}\\
+                &=C\norm{z_n}.
+            \end{align*}
+            Since $z_n$ converges, it is bounded, and  so is $x_n-p_n$. So, there exists a subsequence $x_{n_k}-p_{n_k}$ such that $T(x_{n_k}-p_{n_k})$ converges to $w\in V.$ Finally, since
+            \begin{align*}
+                x_{n_k}-p_{n_k}&= x_{n_k}-Tp_{n_k} \quad \rlap{ since $p_n-Tp_n=0$}\\
+                &= x_{n_k} - Tx_{n_k}  + Tx_{n_k}-Tp_{n_k}\\
+                &=z_{n_k}+T(x_{n_k}-p_{n_k})
+            \end{align*}
+            a sum of convergent sequences, we know that $x_{n_k}-p_{n_k}$ must converge to some $q_0\in V.$ Then,
+            \[z_{n_k}=(x_{n_k}-p_{n_k}) - T(x_{n_k}-p_{n_k})\to q_0-Tq_0.\]
+            Since $z_n$ itself converges, this means that $z_n\to q_0-Tq_0\in R(I-T)$, making the latter closed.\\
+            Recall that $R(T)^\perp = N(T^*)\quad\forall T\in B(V,W).$ Thus
+            \begin{align*}
+                R(I-T)^\perp & = N(I-T^*)\\
+                {}^\perp(R(I-T)^\perp) &= {}^\perp N(I-T)\\
+                \overline{R(I-T)}&=\\
+                R(I-T) &= \rlap{ since \ensuremath{R(I-T)} is closed.}
+            \end{align*}
+            We now prove some lemmas before moving on to the proof of 3).
+            \begin{lemma}\label{R(I-T)^n closed}
+                $R(I-T)^n$ is closed for $n\in\N.$
+            \end{lemma}
+            \begin{proof}
+                Note that we have just proved it for $n=1.$ We proceed by induction. Assume $R(I-T)^n$ is closed for some $n\in\N.$ Observe that
+                \begin{align*}
+                    T(I-T) = T-T^2=(I-T)T,
+                \end{align*}
+                and thus $T$ commutes with $(I-T).$ It then follows that $T(I-T)^n=(I-T)^nT,$ from which we get $R(I-T)^n$ is $T$-invariant ($T(R(I-T)^n)\subseteq R(I-T)^n.$ Since $T$ is compact, its restriction
+                \[T|_{R(I-T)^n}:R(I-T)^n\to R(I-T)^n\]
+                is also compact, meaning that $R((I-T)|_{R(I-T)^n})=R(I-T)^{n+1}$ is closed, and therefore completing our proof by induction.
+            \end{proof}
+            \begin{lemma}\label{R(I-T) stabilizes}
+                Noticing that $V:=R(I-T)^0\supseteq R(I-T)\supseteq R(I-T)^2\supseteq\ldots,$\\
+                There exists $r\in \N$ such that
+                \[R(I-T)^n=R(I-T)^r\quad\forall n\geq r.\]
+            \end{lemma}
+            \begin{proof}
+                Assume not. Then, $V=R(I-T)^0\supsetneq R(I-T)\supsetneq R(I-T)^2\supsetneq\ldots$ (since if we have equality at any point, the chain will stabilize). By Riesz' Lemma, there exists a sequence $x_n\in V$ such that $x_n\in R(I-T)^n$ for every $n,$ with $\|x_n\|=1$ and $d(x_n,R(I-T)^{n+1})\geq\frac{1}{2}.$ Let $m>n.$ Then,
+                \[\|Tx_n-Tx_m\| =\|\underbrace{x_n - Tx_n + Tx_m}_{\in R(I-T)^m} - x_n\|.\]
+                Additionally, since $x_n\in R(I-T)^n,$ we get $(I-T)x_n\in R(I-T)^{n+1}\supseteq R(I-T)^m.$ Also, $x_m\in R(I-T)^m,$ thus $Tx_m\in T(R(I-T)^m)\subseteq R(I-T)^m,$ meaning that 
+                \[\|Tx_n-Tx_m\|\geq d(x_n,R(I-T)^m)\geq \frac{1}{2},\]
+                which contradicts the fact that $T$ is compact, since by the boundedness of $x_n,$ $Tx_n$ should have a convergent subsequence.
+            \end{proof}
+                \item We finally get back to the proof of 3), i.e. $I-T$ is injective iff it is surjective, in which case we have $(I-T)^{-1}$ bounded.\\
+                $[\implies]$ Suppose $I-T$ is injective but not surjective. Then, $V=R(-T)^0\supsetneq R(I-T).$ We show that $R(I-T)^n\subsetneq R(I-T)^{n-1}$ by induction, since it is true for $n=1.$ Suppose it is true for $n.$ Thus we have $R(I-T)^n\subsetneq R(I-T)^{n-1},$ and so there exists $y\in R(I-T)^{n-1}$ such that $y\notin R(I-T)^n$. We must then have $y=(I-T)^{n-1}x$ for some $x\notin R(I-T).$ Let $z=(I-T)y=(I-T)^nx.$ Suppose $z\in R(I-T)^{n+1}w=(I-T)y.$ By the injectivity of $I-T,$ $y=(I-T)^nw\Rightarrow y\in R(I-T)^n,$ contradicting the assumption. Therefore, $I-T$ must be surjective. \\
+                $[\impliedby]$ Assume $I-T$ is surjective. Recall that 
+                \[R(T)^\perp = \ker T^*, {}^\perp R(T^*)=\ker T.\]
+                \begin{align*}
+                    I-T \text{ surjective} &\Rightarrow I-T^* \text{ injective}, T^*:V^*\to V^* \text{ is compact}\\
+                    &\Rightarrow I-T^* \text{ surjective}\\
+                    &\Rightarrow I-T^* \text{ injective}.
+                \end{align*}
+                In that case, $I-T$ is bijective, and so $N(I-T)=\{0\}$, and 
+                \begin{align*}
+                    d(x,N(I-T)) = \|x\| &\leq C\|(I-T)x\|\\
+                    &\Rightarrow \|(I-T)^{-1}x\| \leq C\|x\|\\
+                    &\Rightarrow (I-T)^{-1} \text{ bounded.}
+                \end{align*}
+                \begin{lemma}(Linear Algebra)\\
+                    Let $f_1,\ldots, f_n:V\to \F$ linearly independent. Then, there exist $x_1,\ldots,x_n\in V$ that are linearlity independent and such that $f_i(x_j) = \delta_{ij}.$
+                \end{lemma}
+                \begin{proof}
+                    Define 
+                    \begin{align*}
+                        \varphi:V&\to \F^n\\
+                        x&\mapsto (f_1(x),\ldots,f_n(x)).
+                    \end{align*}
+                    We want to show that $\varphi$ is surjective. Suppose not, then, $R(\varphi) \subsetneq \F^n,$ and so there exists $\ell:\F^n\to\F$ such that $\ell|_{R(\varphi)}=0$ and $\ell(x_0)\neq 0$ for some $x_0\notin R(\varphi)$. Then,
+                    \begin{align*}
+                        &\ell(f_1(x),\ldots,f_n(x)) = 0\quad\forall x\in V\\
+                        &\Rightarrow\ell(f_1(x)e_1 + \cdots + f_n(x)e_n) = 0\\
+                        &\Rightarrow \ell(f_1(x)e_1) + \cdots+ \ell(f_n(x)e_n)=0\\
+                        &\Rightarrow f_1(x) \ell(e_1) + \cdots + f_n(x)\ell(e_n) = 0\\
+                        &\Rightarrow\ell(e_1) = \ldots=\ell(e_n) = 0 \quad\rlap{\text{ by L.I. of } $f_i$ }\\
+                        &\Rightarrow \ell = 0,
+                    \end{align*}
+                    which contradicts the assumption. Therefore, $\varphi$ must be surjective. So, there exist $x_1,\ldots, x_n$ such that 
+                    \[\varphi(x_i) = e_1= (0,\ldots,0,\underbrace{1}_{\rlap{\ensuremath{i^{th}}\text{ position}}} ,0,\ldots, 0).\]
+                    from which we have $f_i(x_j) = \delta_{ij}.$ Suppose there existed $r_1,\ldots , r_n$ such that $r_1x_1+\cdots + r_nx_n=0.$ By applying $f_i$ to the linear combination, we see that $r_i = 0$ for every $i,$ meaning that the $x_i$'s are linearly independent.
+                \end{proof}
+                \begin{remark}
+                    Recall:
+                    \[
+    \begin{tikzcd}
+        V \arrow[r, "T"] \arrow[d, "J_{V}"']
+        & W \arrow[d, "J_{W}"] \\
+        V^{**} \arrow[r, "T^{**}"]
+        & W^{**}
+    \end{tikzcd}\]
+                \end{remark}
+            \item $\dim(N(I-T))=\dim(N(I-T^*))$\\
+            We already know $d=\dim(N(I-T))<\infty$ and $d^*=\dim(N(I-T^*))<\infty$ for $T\in K(V,W).$ Then, \[\dim(N(I-T^{**})\leq\dim(N(I-T^*))\leq\dim(N(I-T)).\] 
+            $J_V$ is injective and $J_V(N(I-T))\subseteq N(I-T^{**})$, so $\dim(N(I-T))\leq \dim(N(I-T^{**})),$ and thus $\dim(N(I-T))=\dim(N(I-T^*)).$ Remains to show that $d^*\leq d.$ Let $\{v_1,\ldots,v_d\}$ be a basis of $N(I-T).$ Define the projection map
+            \begin{align*}
+                \pi_i:N(I-T)&\to \F\\
+                r_1v_1+\cdots+r_nv_n&\mapsto r_i.
+            \end{align*}
+            By Hahn-Banach, there exists $\tilde{\pi}_i\in V^*$ such that $\tilde{\pi}_i|_{N(I-T)}=\pi_i.$ Define 
+            \begin{align*}
+                P:V&\to V\\
+                x&\mapsto \sum_{i=1}^d\tilde{\pi}_i(x)v_i.
+            \end{align*}
+            Notice that $P|_{N(I-T)}=id,$ and $R(P)=N(I-T).$ Thus, $P$ has finite rank and therefore is compact. Let $\{f_1,\ldots,f_{d^*}\}$ be a basis for $N(I-T^*).$ By the lemma, there exist linearly independent vectors $x_1,\ldots, x_{d^*}\in V$ such that $f_i(x_j) = \delta_{ij}.$ Let $W=\Span\{x_1,\ldots,x_{d^*}\}.$ Clearly, $\dim(W) =d^*.$\\
+            \textbf{Claim:} $R(I-T)\cap W=\{0\}.$
+            \begin{proof}
+                Let $x\in R(I-T)\cap W.$ Then, we know that $x\in R(I-T)={}^\perp N(I-T^*)$, which tells us that $f_i(x) = 0\quad\forall 1\leq i\leq d^*$. As $x\in W,$ we can write 
+                \[x =r_1x_1+\cdots+r_{d^*}x_{d^*}.\] 
+                Since $f_i(x)=r_i=0$ for every $1\leq i\leq n,$ we get $x =0.$
+            \end{proof}
+            Assume $d<d^*.$ Then, there exists a linear map $\Lambda: N(I-T)\to W$ which is injectivce and not surjective. Note that since $\Lambda$ has finite rank, it is compact. \\
+            Let $S=T-\Lambda\circ P:V\to V$, which is compact as it is a sum and composition of compact operators. \\
+            \textbf{Claim:} $I-S$ is injective.
+            \begin{proof}
+                Suppose $(I-S)x = 0$ for some $x\in V.$ Then, 
+                \begin{align*}
+                    (I-T + \Lambda\circ P)x &=0\\
+                    \underbrace{(I-T)(x)}_{\in R(I-T)} &= \underbrace{-\Lambda\circ P(x)}_{\in W},
+                \end{align*}
+                which means that $(I-T)(x) = -\Lambda\circ P(x) = 0$, and thus $x\in N(I-T).$ Note also that since $\Lambda$ is injective, this means that $P(x)=0.$ Since $P|_{N(I-T)}=id,$ we get $x= 0.$ By 3), then, $I-S$ is surjective. \\
+                Let $w\in W\subseteq V.$ Then, there exists $x\in V$ such that
+                \begin{align*}
+                    (I-S)(x) &=w\\
+                    (I-T)(x) + \Lambda (P(x))&=w\\
+                    \underbrace{(I-T)(x)}_{\in R(I-T)}&=w\underbrace{-\Lambda(P(x)}_{\in W}
+                \end{align*}
+                meaning that $w-\Lambda(P(x))=0$ and so $\Lambda(P(x)) = w,$ meaning $\Lambda$ is surjective, leading us to a contradiction, and forcing $d^*\leq d.$ 
+            \end{proof}
+    \end{enumerate}
+    \end{proof}
+\end{theorem}
 \end{document}
