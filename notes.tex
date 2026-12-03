@@ -2820,7 +2820,7 @@ $$x_n = \begin{cases}
 \end{cases}$$
 Therefore $\pi_{n_k} = (-1)^k$ doesn't converge. 
 
-\section*{Hilbert Spaces}
+\section{Hilbert Spaces}
 
 \begin{definition}
     $V$ is a vector space over $\F$. An inner product $\angles{\cdot, \cdot}$ is a map $\angles{\cdot, \cdot} \colon V \times V \to \F$ satisfying the following 
@@ -3380,7 +3380,7 @@ It remains to show that the Hilbert adjoint exists.
     Hence $\norm{T} \le M$.
 \end{proof} 
 
-\section*{Compact operator}
+\section{Compact operator}
 
 \begin{definition}
     $(X, \tau)$ topological space and $K \subseteq X$ is pre-compact iff $\overline{K}$ is compact. 
@@ -3469,6 +3469,506 @@ It remains to show that the Hilbert adjoint exists.
     Suppose $T \colon V \to W$ bounded with $\operatorname{Range} (T)$ finite dimensional. We say that $T$ has finite rank. 
     Then clearly $T(S_V) \subseteq \operatorname{Range}(T)$, closed so $\overline{T(S_V)} \subseteq \operatorname{Range}(T)$. 
     So $\overline{T(S_V)}$ is closed and bounded in a finite dimensional space so it is compact and hence $T$ is compact. 
+    
+    In particular, if $T_n \in B(V, W)$ with $W$ Banach and $T_n$ has finite rank and $T_n \to T \in B(V, W)$, then $T$ is compact. This is because $T_n$ has finite 
+    rank, so it is compact. Hence $T_n \in K(V, W)$ and converges to $T$, since $W$ is Banach we have that $K(V, W)$ is closed. Hence $T \in K(V, W)$.  
+\end{remark}
+
+\begin{example}
+    Let $T \colon \ell^\infty(\R) \to \ell^\infty(\R)$, 
+    $$T(x_1, x_2, x_3, \cdots) = (\frac{x_1}{1}, \frac{x_2}{2}, \cdots)$$
+    We show that $T$ is compact. 
+
+    We know that $\ell^\infty$ is Banach, 
+    \begin{align*}
+        \norm{Tx}_\infty &= \norm{(x_1, x_2/2, \cdots)}_\infty \\
+        &\le \norm{x}_\infty
+    \end{align*}
+    So $T$ is bounded. Now let $T_N \colon \ell^\infty \to \ell^\infty$ given by 
+    $$T_N x = (x_1, x_2/2, \cdots, x_n/n, 0,0,\cdots)$$
+    Clearly $T_N$ is bounded and it is finite rank so $T_N \in K(\ell^\infty, \ell^\infty)$. Moreover 
+    $$\norm{T_Nx - Tx} = \norm{(0,0,\cdots, x_{n+1}/n+1, \cdots)} \le \norm{x}/N+1$$
+    Therefore $T_N \to T$.  
+\end{example}
+
+\begin{example}
+    $T \colon C([0,1]) \to C([0,1])$ with the sup norm where 
+    $$(Tf) (x) = \int_0^x f(t) \ dt$$
+    we claim that $T$ is compact. 
+
+    Let $f_n$ be a bounded sequence in $C([0,1])$, we need to show that 
+    $$g_n(x) = Tf_n(x) = \int_0^x f_n(t) \ dt$$
+    has a convergent subsequence in sup norm. Apply Arzela-Acoli. 
+\end{example}
+
+\begin{proposition}
+    $V$ and $W$ Banach, and $T \colon V \to W$ in $K(V,W)$. If $T$ is surjective, then $W$ is f.d.
+\end{proposition}
+
+\begin{proof}
+    By the OMT, there exists $c > 0$ s.t. 
+    $$B_W(0, c) \subseteq T(B_V(0,1)) \sbuseteq \overline{T(S_V)}$$
+    Hence 
+    $$\overline{B_W(0,1)} \subseteq \frac{1}{c} \overline{T(S_V)}$$
+    Therefore $\overline{B_W(0,1)}$ is compact in $W$, then $W$ is finite dimensional.
+\end{proof}
+
+\begin{corollary}
+    \begin{enumerate}
+        \item $V$ Banach space, then 
+        $$\operatorname{id} \colon V \to V \text{ is compact } \iff V \text{ is f.d.}$$
+
+        \item $V, W$ Banach and $T \colon V \to W$ compact, then 
+        $$\operatorname{R}(T) \text{ is closed} \iff \operatorname{R}(T) \text{ f.d. } \iff T \text{ has finite rank}$$
+    \end{enumerate}
+\end{corollary}
+
+\begin{proposition}
+    $V, W$ normed spaces and $T \colon V \to W$ compact and $M$ subspace of $V$ then $T_{|M}$ is compact.
+\end{proposition}
+
+\begin{proof}
+    By sequential definition.
+\end{proof}
+
+\begin{proposition}
+    $V, W$ normed spaces and $T \colon V \to W$ compact. If $x_n$ converges weakly in $V$, then $Tx_n$ converges (in norm) in $W$.
+\end{proposition}
+
+\begin{proof}
+    $x_n \wto x$ and $T$ is strong-strong continuous, then $T$ is weak-weak continuous. Therefore $Tx_n \wto Tx$. Now $x_n$ converges weakly, therefore it is bounded i.e. 
+    $$\norm{x_n} < M \ \forall n \in \N$$
+    This means that $x_n \in \overline{B(0, M)} = MS_V$, therefore $Tx_n \in M T(S_V) \subseteq \overline{MT(S_V)}$, which is compact by compactness of $T$. 
+    Now $Tx_n$ converges weakly in the compact set $\overline{MT(S_V)}$, therefore $Tx_n$ converges in norm.
+\end{proof}
+
+\begin{theorem}[Schowder]
+    $V, W$ normed spaces then 
+    $$T \in K(V, W) \implies T^* \in K(W^*, V^*)$$
+    The converse is true if $W$ Banach.
+\end{theorem}
+
+\begin{proof}
+    $T \colon V \to W$ compact, then $K := \overline{T(S_V)}$ is compact in $W$. We want to show that $T^* \colon W^* \to V^*$ is compact. 
+    Let $f_n \colon W \to \F$ be a bounded sequence in $W^*$ and let $\varphi_n = (f_n)_{|K} \colon K \to \F$ with $\varphi_n \in C(K)$. We use Arzela-Ascoli:
+    \begin{itemize}
+        \item Uniform Boundedness: we know that $f_n$ is bounded in $W^*$, therefore $\norm{f_n } \le M$ for all $n \in \N$, i.e. 
+        $$\abs{f_n(y)} \le M \norm{y} \quad \forall n \in \N, \ \forall y \in W$$
+        But $K$ is compact, so it is bounded with $\norm{y} \le L \ \forall y \in K$, therefore 
+        $$\abs{\varphi_n(y)} \le ML \quad \forall n, y$$
+        Therefore $\varphi_n$ is uniformly bounded.
+
+        \item Equicontinuous: Take $y_1, y_2 \in K$, 
+        $$\abs{\varphi_n(y_1) - \varphi_n(y_2)} \le M \norm{y_1 - y_2}$$
+        Therefore $\varphi_n$ is equicontinuous.
+    \end{itemize}
+    Therefore by Arzela-Ascoli, there exists a subsequence $\varphi_{n_k} \in C(K)$ that converges uniformly, i.e. $\varphi_{n_k}$ converges with the sup norm. 
+
+    Let's look at
+    \begin{align*}
+        \norm{T^* f_{n_k} - T^* f_{n_l}} &= \sup_{x \in S_V} \abs{f_{n_k} (T(x)) - f_{n_k}(T(x))} \\
+        &\le \sup_{y \in K} \abs{f_{n_k}(y) - f_{n_l}(y)} \\
+        &= \sup_{y \in K} \abs{\varphi_{n_k}(y) - \varphi_{n_l}(y)} \\
+        &= \norm{\varphi_{n_k} - \varphi_{n_l}}
+    \end{align*}
+    But $\varphi_{n_k}$ is Cauchy in $C(K)$ (since converges), therefore $T^*f_{n_k}$ is Cauchy in $V^*$, which is Banach. Therefore $T^* (f_{n_k})$ converges.
+
+    Assume $T^* \in K(W^*, V^*)$, then $T^{**} \in K(V^{**}, W^{**})$, draw the diagram with $J_V, J_W$ and $T^{**}, T$ we get 
+    $$J_W \circ T = T^{**} \circ J_V$$
+    Let $x_n$ be a bounded sequence in $V$, then $J_V(x_n)$ is a bounded sequence in $V^{**}$, and $T^{**}$ compact. Then there exists a subsequence $x_{n_k}$ s.t. 
+    $$T^{**} J_V(x_{n_k}) \text{ converges in $W^{**}$}$$ 
+    But $T^{**} J_V(x_{n_k}) = J_W (Tx_{n_k})$, therefore $J_W(Tx_{n_k})$ is Cauchy in $W^{**}$, therefore $Tx_{n_k}$ is Cauchy in $W$. 
+    So if $W$ is Banach this implies that $Tx_{n_k}$ converges in $W$. 
+\end{proof}
+
+\subsection{Annihilator sets.}
+Let $V$ a normed space, if $A \subseteq V$ then 
+$$A^\perp = \set{f \in V^* \colon f(a) = 0 \ \forall a \in A}$$
+Clearly $A^\perp$ is a closed subspace of $V^*$. Now take $B \subseteq V^*$, then 
+$${}^\perp B = \set{x \in V \colon f(x) = 0 \ \forall f \in B} = \bigcap_{f \in B} \ker f$$
+also a closed subspace of $V$. 
+
+\begin{proposition}
+    Take $T \colon V \to W$ bounded
+    \begin{itemize}
+        \item $\operatorname{R}(T)^\perp = \ker T^*$.
+        \item ${}^\perp \operatorname{R}(T^*) = \ker T$
+    \end{itemize}
+    Hence if $T$ is surjective, then $T^*$ is injective. Moreover if $T^*$ is surjective then $T$ is injective.
+    
+    In general, for $M$ subspace of $V$, then 
+    $${}^\perp(M^\perp) = \overline{M}$$
+\end{proposition}
+
+\begin{proof}
+    First part exercise.
+
+    Clearly we have that ${}^\perp (M^\perp)$ is closed. Now take $x \in M$ and $f \in M^\perp$, then $f(x) = 0$, i.e. 
+    $$f(x) = 0 \quad \forall f \in M^\perp \implies x \in {}^\perp(M^\perp)$$
+    Therefore $M \subseteq {}^\perp(M^\perp)$, therefore 
+    $$\overline{M} \subseteq {}^\perp(M^\perp)$$
+
+    Now suppose that the inclusion is proper, then $\exists x_0 \in {}^\perp(M^\perp)$ s.t. $x_0 \not\in \overline{M}$. But $\overline{M}$ is closed, then $\exists f$ s.t. 
+    $$f_{|\overline{M}} = 0, \quad f(x_0) = 1$$
+    But $f_{|M} = 0$, so $f \in M^\perp$ and $x_0 \in {}^\perp(M^\perp)$, then $f(x_0) = 0$, contradiction.  
+\end{proof}
+
+\section{Eigenvalues}
+
+Reminder, for $V$ normed space and $T \colon V \to V$ compact operator: 
+\begin{enumerate}[label = \alph*)]
+    \item $N(I-T)$ is f.d.
+    \item $I-T$ is injective $\iff$ $I-T$ is surjective. 
+\end{enumerate} 
+
+\begin{definition}
+    $V$ vector space and $T \colon V \to V$ linear. Then $\lambda$ is an eigenvalue of $T$ iff $\exists v \in V, \ v \ne 0$ with 
+    $$Tv = \lambda v$$
+    i.e. iff $N(\lambda I - T) \supsetneq \set{0}$, iff $\lambda I - T$ is not injective. 
+    
+    If $\lambda$ is an eigenvalue, then $N(\lambda I - T)$ is called the eigenspace to $\lambda$. Every nonzero element of $N(\lambda I - T)$ is called an eigenvector.
+
+    Moreover, we denote by $EV(T)$ the set of eigenvalues of $T$, I.e. 
+    $$EV(T) = \set{\lambda \in \F \colon \ \lambda I - T \text{ is not injective}}$$
+    Moreover we define the resolvent set 
+    $$\rho(T) = \set{\lambda \in \F \colon \ \lambda I - T \text{ is bijective}}$$
+    The spectrum is 
+    \begin{align*}
+        \sigma(T) &= \rho(T)^c \\
+        &= \set{\lambda \in \F \colon \lambda I - T \text{ is not bijective}}
+    \end{align*}
+\end{definition}
+
+\begin{remark}
+    Clearly we have that 
+    $$EV(T) \subseteq \sigma(T)$$
+    If $V$ is finite dimensional, $\lambda I - T \colon V \to V$ is injective iff it is surjective so in that case we have 
+    $$EV(T) = \sigma(T)$$ 
+\end{remark}
+
+\begin{example}
+    Consider $R \colon \ell^2(\C) \to \ell^2(\C)$ given by 
+    $$R(x_1, x_2, \cdots) = R(0, x_1, x_2, \cdots)$$
+    Notice that $R$ is not surjective, therefore $0 \in \sigma(R)$. But $R$ is injective, so $0 \not\in EV(R)$. 
+    
+    Now for $\lambda \ne 0$, look at 
+    \begin{align*}
+        (\lambda I - R) (x) &= \lambda x - Rx \\
+        &= (\lambda x_1, \lambda x_2, \cdots) - (0, x_1, x_2, \cdots) 
+    \end{align*}
+    Therefore 
+    $$x \in \ker (\lambda I - R) \iff \lambda x_1 = 0, \ \lambda x_{n+1} - x_n = 0$$
+    Therefore 
+    $$x \in \ker (\lambda I - R) \iff x = 0$$
+    So $\lambda I - R$ is injective, therefore
+    $$EV(R) = \varnothing$$
+\end{example}
+
+\begin{proposition}
+    Eigenvectors corresponding to distinct eigenvalues are linearly independent.
+\end{proposition}
+
+\begin{proposition}
+    $V$ Banach, and $T \in K(V, V)$. Then $EV(T) \setminus \set{0} = \sigma(T) \setminus{0}$. 
+    Moreover, if $V$ is infinite dimensional then $0 \in \sigma(T)$. 
+\end{proposition}
+
+\begin{proof}
+    We already have that 
+    $$EV(T) \setminus \set{0} \subseteq \sigma(T) \setminus \set{0}$$
+    Take $\lambda \in \sigma(T) \setminus \set{0}$, therefore $\lambda I - T$ is not bijective. Therefore 
+    $$I - T/\lambda \text{ is not bijective}$$
+    but $T/\lambda$ is compact, so by Fredholm alternative we have that injective iff surjective iff bijective. 
+    Therefore $I - T/\lambda$ is not injective, so $I-T$ is not injective so $\lambda \in EV(T) \setminus \set{0}$. 
+
+    If $0 \not\in \sigma(T)$, then $T \colon V \to V$ is bijective. In particular it's surjective but $V$ is Banach and $T$ is compact, so $V$ is f.d.
+\end{proof}
+
+\begin{theorem}
+    Let $V$ be a normed space and $T \in K(V, V)$, then $EV(T)$ is countable. Moreover, if $EV(T)$ is infinitely countable then 
+    $EV(T)$ is a sequence that converges to $0$ (so $EV(T)$ is always bounded and if $EV(T)$ is infinite then $EV(T)' = \set{0}$).
+\end{theorem}
+
+\begin{proof}
+    Suppose that $EV(T)$ is uncountable, then there exists a sequence of distinct $\lambda_n \in EV(T)$ with $\lambda_n \to \lambda$ with $\lambda_n, \lambda \ne 0$. 
+    This is because by PS1, if $A$ is uncountable in a metric space, then $A'$ is uncountable. Let $v_n$ be an eigenvector corresponding to $\lambda_n$ with 
+    $\norm{v_n} = 1$. Now define 
+    $$M_n = \Span \set{v_1, v_2, \cdots}$$
+    Since the $v_i$'s are linearly independent, we have
+    $$M_0 \set{0} \subseteq M_1 \subsetneq M_2 \subsetneq \cdots$$
+    and the $M_i$'s are closed (since finite dimensional), then there exists $y_n \in M_n$ with $\norm{y_n} = 1$ and 
+    $$d(y_n, M_{n-1})  \ge 1/2$$
+    by Riesz lemma. Notice that since $y_n \in M_n$, so 
+    $$y_n = r_1 v_1 + \cdots + r_n v_n, \quad r_i \in \F$$ 
+    Therefore 
+    $$Ty_n = r_1 \lambda_1 v_1 + \cdots r_n \lambda_n v_n$$
+    So since $\lambda_n \ne 0$ we have  
+    $$\frac{1}{\lambda_n} Ty_n = r_1 \frac{\lambda_1}{\lambda_n} v_1 + \cdots + r_{n-1} \frac{\lambda_{n-1}}{\lambda_n} v_{n-1} + r_n v_n$$
+    Hence 
+    $$(I - \frac{1}{\lambda_n}T)y_n \in M_{n-1}, \quad Ty_n \in M_n$$
+    Now for $m > n$, 
+    \begin{align*}
+        \norm{\frac{1}{\lambda_n} Ty_n - \frac{1}{\lambda_m} Ty_m} &= \norm{y_m - \frac{1}{\lambda_m} Ty_m + \frac{1}{\lambda_n} Ty_n - y_m}
+    \end{align*} 
+    with $y_m - \frac{1}{\lambda_m} Ty_m  \in M_{m-1}$ and $\frac{1}{\lambda_n} Ty_n - y_m \in M_{n} \subseteq M_{m-1}$ therefore 
+    $$\norm{\frac{1}{\lambda_n} Ty_n - \frac{1}{\lambda_m} Ty_m} \ge d(y_m, M_{m-1})\ge 1/2$$
+    Now $T$ Is compact and $\norm{y_n} = 1$, therefore $\exists y_{n_k}$ a subsequence s.t. $Ty_{n_k}$ converges and $\lambda y_n \to \lambda \ne 0$, then 
+    $\frac{1}{\lambda_{n_k}} Ty_{n_k}$ converges, contradiction.
+
+    This proves that $EV(T)$ is countable and that $EV(T)' \subseteq \set{0}$. It remains to show that $EV(T)$ is bounded. Suppose not, then $\exists \lambda_n \in EV(T)$ s.t. 
+    $\abs{\lambda_n} \to \infty$, redo the construction above, to get 
+    $$\norm{\frac{1}{\lambda_n} Ty_n - \frac{1}{\lambda_m} Ty_m} \ge 1/2, \quad \norm{y_n} =1 $$
+    But $T$ is bounded, so $\set{Ty_n}$ is bounded so 
+    $$\frac{\lambda_n}{Ty_n} \to 0$$
+    contradiction. 
+\end{proof}
+
+\paragraph{Spectrum of self-adjoint compact operators on Hilbert Spaces.} 
+Recall that if $T$ is self-adjoint  
+\begin{itemize}
+    \item $\angles{Tx, x} = \angles{x, Ty}, \ \forall x, y \in H$
+    \item $\angles{Tx, x} \in \R$. 
+    \item $\sup_{\substack{x \in H \\ \norm{x} = 1}} \abs{\angles{Tx, x}} = \norm{T}$. 
+\end{itemize}
+
+\begin{lemma}
+    Let $H$ be a Hilbert space, and $T \in K(H, H)$ and self-adjoint. If $\lambda \in EV(T)$, then $\lambda \in \R$ and so $\lambda \sigma(T) \implies \lambda \in \R$, particularly
+    $$\sigma(T) \subseteq [-\norm{T}, \norm{T}]$$
+\end{lemma}
+
+\begin{proof}
+    If $\lambda \in EV(T)$, then $\exists x$ with $\norm{x} = 1$ s.t. $Tx = \lambda x$, then 
+    $$\angles{Tx, x} = \lambda \norm{x}^2 = \lambda \in \R$$
+\end{proof}
+
+\begin{lemma}
+    $H$ Hilbert space, and $T \in K(H,H)$ self-adjoint. Eigenvectors corresponding to distinct eigenvalues are orthogonal.
+\end{lemma}
+
+\begin{proof}
+    Take $\lambda_1 \ne \lambda_2 \in EV(T)$, we have $\lambda_1, \lambda_2 \in \R$. Let $x_1 \in N(\lambda_1 I- T), x_2 \in N(\lambda_2 I - T)$, 
+    \begin{align*}
+        \angles{Tx_1, x_2} &= \angles{\lambda_1 x_1, x_2} = \lambda_1 \angles{x_1, x_2} \\
+        \angles{x_1, Tx_2} &= \lambda_2 \angles{x_1, x_2} 
+    \end{align*}
+    But $\lambda_1 \ne \lambda_2$, therefore $\angles{x_1, x_2} = 0$.
+\end{proof}
+
+\begin{lemma}
+    Let $H$ Hilbert space, and $T \in K(H,H)$ self-adjoint, then $\exists x_0 \in H$ with $\norm{x_0} = 1$ s.t. $\abs{\angles{Tx_0, x_0}} = \norm{T}$. 
+    Moreover $\angles{Tx_0, x_0} = \pm \norm{T} \in EV(T)$. We get that $T$ has at least one (real) eigenvalue.
+\end{lemma}
+
+\begin{proof}
+    Let $x_n$ be a sequence with $\norm{x_n} = 1$ and $\lim_{n \to \infty} \abs{\angles{Tx_n, x_n}} = \norm{T}$. Now $x_n \in S_H$ which is weakly sequentially compact, then 
+    $x_n$ has a subsequence $x_{n_k}$ that converges weakly in $H$, say to $x_0$. Now $T$ is compact, therefore $Tx_{n_k}$ converges strongly to $x_0$, we want to show that 
+    $$\angles{Tx_{n_k}, x_{n_k}} \to \angles{Tx_0, x_0}$$
+    \begin{align*}
+        \abs{\angles{Tx_{n_k}, x_{n_k}} - \angles{Tx_0, x_0}} &\le \abs{\angles{Tx_{n_k} - Tx_0, x_{n_k}}}  +\abs{\angles{Tx_{n_k}, x_{n_k} - x_0}} \\
+        &\le \abs{Tx_{n_k} - Tx_0} + \abs{\ell_{Tx_0} (x_{n_k} - x_0)}
+    \end{align*}
+    But the first summand goes to zero by convergence and the second by weak convergence. 
+    
+    We now want to show $Tx_0 = \angles{Tx_0, x_0} x_0$, indeed 
+    $$Tx_0 = \angles{Tx_0, x_0} x_0 + (Tx_0 - \angles{Tx_0, x_0} x_0)$$
+    by Pythagorean theorem / Bessel's we have that 
+    $$\norm{T} = \abs{\angles{Tx_0, x_0}}\norm{x_0} \le \norm{\angles{Tx_0, x_0}x_0}\le \norm{Tx_0} \le \norm{T}$$
+    Therefore we have that 
+    $$\norm{Tx_0} = \norm{\angles{Tx_0, x_0} x_0}$$
+    Hence by Pythagorean theorem we get 
+    $$\norm{Tx_0 - \angles{Tx_0, x_0}x_0} = 0$$
+    Hence 
+    $$Tx_0 = \angles{Tx_0, x_0} x_0$$
+\end{proof}
+
+\textbf{Notation.} $V$ normed space and $\set{M_i}_{i \in I}$ subspaces of $V$, then 
+$$\sum_{i \in I} M_i = \set{x \in V \colon x = x_{n_1} + x_{n_2} + \cdots + x_{n_k} \ x_{n_i} \in M_i}$$
+Moreover 
+$$\bigoplus_{i \in I} M_I = \set{x \in V \colon x = x_{n_1} + x_{n_2} + \cdots + x_{n_k} \ x_{n_i} \in M_i \setminus \set{0} \text{ uniquely}}$$
+Note that 
+$$\sum M_i = \bigoplus M_i \iff M_i \cap \sum_{j \ne i} M_j = \set{0}$$
+
+In teh case where $V$ is Banach and $\set{E_{\lambda_i}}$ are eigenspace corresponding to distinct eigenvalues then 
+$$E_{\lambda_i} = \bigoplus E_{\lambda_i}$$
+Since eigenvector corresponding to distinct eigenvalues are linearly independent. 
+
+\begin{theorem}[Spectral Theorem]
+    $H$ Hilbert Space, and $T \colon H \to H$ self-adjoint, then $H = \ker T \oplus \overline{\bigoplus_{\lambda_i \in EV(T) \setminus \set{0}}E_{\lambda_i}}$
+    Then $H$ has a Hilbert basis formed fo eigenvectors $T$. i.e. $T$ is diagonalizable.
+\end{theorem}
+
+\begin{proof}
+    Let $M = \overline{\bigoplus_{\lambda \in E_V(T) \setminus \set{0}}E_{\lambda_i}}$, closed subspace of $H$. Then it is enough to prove that $M^\perp = \ker T$, 
+    by the decomposition theorem. If $x \in E_{\lambda_i}$, then $Tx \in E_{\lambda_i}$. So if $x \in \bigoplus_{\lambda \in EV(T) \setminus \set{0}} E_{\lambda_i}$, tjhen 
+    by linearity $Tx \in \bigoplus E_{\lambda_i}$, hence by continuity $x \in M \implies Tx \in M$. Hence $T_{|M} \colon M \to M$. 
+    Now take $x \in M^{\perp}$ and $m \in M$, 
+    \begin{align*}
+        \angles{Tx, m} &= \angles{x, Tm} \\
+        &= 0
+    \end{align*}
+    Therefore $S = T_{|M^\perp} \colon M^\perp \to M^\perp$ is self-adjoint and compact, then $S$ has a real eigenvalue. But eigenvalues of $S$ are eigenvalues of $T$, so 
+    $S$ has only zero as an eigenvalue. Therefore $\norm{S} = 0 \implies S = 0$, therefore 
+    $$M^\perp \subseteq \ker T$$
+    Now take $x \in \ker T$, and $m \in \bigoplus E_{\lambda_i}$, then 
+    \begin{align*}
+        \angles{x, m} &= \angles{x, m_{\lambda_1} + \cdots + m_{\lambda_k}} \\
+        &= \angles{x, \frac{1}{\lambda_1} Tm_{\lambda_1} + \cdots + \frac{1}{\lambda_k} Tm_{\lambda_k}} \\
+        &= \angles{Tx, \frac{1}{\lambda_1} m_{\lambda_1} + \cdots + \frac{1}{\lambda_k} m_{\lambda_k}} \\
+        &= 0 
+    \end{align*} 
+    Therefore $x \in \ker T$, so 
+    $$M^\perp = \ker T$$
+\end{proof}
+
+\subsection{Spectrum of Bounded Operators}
+
+We will prove that for $V$ Banach space over $\C$, and $T \in B(V, V)$ we have that $\rho(T) \ne \varnothing$. 
+
+\begin{proposition}
+    $V$ Banach and $T \in B(V, V)$ s.t. $\norm{T} < 1$ then 
+    \begin{enumerate}[label = \roman*)]
+        \item $T^n \to 0$ as $n \to \infty$ in $B(V, V)$. 
+        \item $\sum_{n=0}^\infty T^n$ converges in $B(V,V)$. 
+        \item $I-T$ is bijective and 
+        $$(I-T)^{-1} = \sum_{n=0}^\infty T^n$$
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \begin{enumerate}[label = \alph*)]
+        \item $\norm{T^n} \le \norm{T}^n \to 0$ since $\norm{T} < 1$. 
+        \item Since $\sum \norm{T}^n < \infty$ then by comparison test we have that $\sum \norm{T^n}$ converges in $\R$ and $B(V ,V)$ is Banach. 
+        Then $\sum T^n$ converges in $B(V, V)$.
+        \item $(I-T) (\sum_{n=0}^N T^n) = \sum_{n=0^N T^n} T^n - \sum$ contineu this 
+    \end{enumerate}
+\end{proof}
+
+\begin{corollary}
+    $V$ Banach and $T \in B(V, V)$ bijective, and $S \in B(V, V)$ s.t. 
+    $$\norm{T-S} < \frac{1}{\norm{T^{-1}}}$$
+    then $S$ is bijective.
+\end{corollary}
+
+\begin{proof}
+    \begin{align*}
+        1 &\ge \norm{T^{-1}} \norm{T-S}\\
+        &\ge \norm{T^{-1} (T-S)} \\
+        &= \norm{I-T^{-1}S}
+    \end{align*}
+    Then by the above we have that 
+    $$I - (I - T^{-1} S) = T^{-1} \circ S$$
+    is bijective. But 
+    $$S = T \circ (T^{-1} \circ S)$$
+\end{proof}
+
+\begin{theorem}
+    $V$ Banach and $T \in B(V, V)$ then $\rho(T)$ is open in $\F$. Moreover $\sigma(T)$ is a compact subset of $\overline{B_\F(0, \norm{T})}$. 
+\end{theorem}
+
+\begin{proof}
+    Let $\lambda_0 \in \rho(T)$, then $\lambda_0 I - T$ is invertible. Let $\lambda$ be s..t $\norm{\lambda - \lambda_0} < \frac{1}{\norm{(\lambda_0 I - T)^{-1}}}$, 
+    but 
+    \begin{align*}
+        \norm{(\lambda I - T) - (\lambda_0 I - T)} &= \abs{\lambda - \lambda_0} \\
+        &< \frac{1}{\norm{(\lambda_0 I - T)^{-1}}}
+    \end{align*}
+    Then $\lambda I -T$ is invertible so $\lambda \in \rho(T)$. So $\rho(T)$ is open and hence $\sigma(T)$ is closed. 
+    Now let $\lambda \in \F$ with $\abs{\lambda} > \norm{T}$, therefore 
+    $$\norm{\frac{T}{\lambda}} \implies I - \frac{T}{\lambda} \text{ invertible}$$
+    Hence $\lambda I - T$ is invertible, so $\lambda \in \rho(T)$. So $\sigma(T) \subseteq \overline{B(0, \norm{T})}$. 
+    So $\sigma(T)$ is closed and bounded in $\F$ then $\sigma(T)$ is compact. 
+\end{proof}
+
+\textbf{Notation} Let $V$ be Banach and $\lambda \in \rho(T)$, we denote $R_\lambda = (\lambda I - T)^{-1}$. We showed that if $\lambda_0 \in \rho(T)$ and 
+$\abs{\lambda - \lambda_0} < \frac{1}{R_{\lambda_0}}$ then $\lambda \in \rho(T)$. 
+
+\begin{theorem}[Representation Theorem]
+    Let $V$ be Banach, and $T \in B(V, V)$ and $\lambda_0 \in \rho(T)$, $\lambda \in \F$ s.t. $\abs{\lambda - \lambda_0} < \frac{1}{\norm{R_{\lambda_0}}}$, 
+    Then $(\lambda I - T)^{-1} = R_\lambda = \sum_{n=0}^\infty (\lambda_0 - \lambda)^n R_{\lambda_0}$. 
+\end{theorem}
+
+\begin{proof}
+    Take $\lambda \in  \rho(T)$, then 
+    \begin{align*}
+        \lambda I - T &= (\lambda - \lambda_0) I + (\lambda_0 I - T) \\
+        &= (\lambda_0 I - T) \circ \left(I - (\lambda_0 - \lambda) (\lambda_0 I - T)^{-1}\right) \\
+        &= (\lambda_0 I - T) \circ \left(I - (\lambda_0 - \lambda) R_{\lambda_0}\right)
+    \end{align*}
+    But we have that 
+    \begin{align*}
+        \norm{(\lambda_0 - \lambda) R_{\lambda_0}} &= \abs{\lambda_0 - \lambda} \cdot \norm{R_{\lambda_0}} \\
+        &< 1
+    \end{align*}
+    Therefore $I - (\lambda_0 - \lambda) R_{\lambda_0}$ is invertible, and 
+    $$\left(I - (\lambda_0 - \lambda) R_{\lambda_0}\right)^{-1} = \sum_{n=0}^\infty (\lambda_0 - \lambda)^n R_{\lambda_0}^n$$
+    Hence 
+    \begin{align*}
+        (\lambda I - T)^{-1} &= \left(I - (\lambda_0 - \lambda) R_{\lambda_0}\right)^{-1} \circ R_{\lambda_0} \\
+        &= \sum_{n=0}^\infty (\lambda_0 - \lambda)^n R^{n+1}_{\lambda_0}
+    \end{align*}
+\end{proof}
+
+\begin{corollary}
+    $V$ Banach Space over $\C$, fix $x \in V$ and $f \in V^*$. Define 
+    $$h \colon \rho(T) \to \C$$
+    By $h(\lambda) = f(R_{\lambda} v)$. Then $h$ is analytic (holomorphic).
+\end{corollary}
+
+\begin{proof}
+    Take $\lambda_0 \in \rho(T)$ and $\abs{\lambda - \lambda_0} < \norm{R_{\lambda_0}}$, then 
+    \begin{align*}
+        R_\lambda x &= \sum_{n=0}^\infty (\lambda_0 - \lambda)^{n} R_{\lambda_0}^{n+1} x
+    \end{align*}
+    Therefore 
+    $$h(\lambda) = \sum_{n=0}^\infty f(R_{\lambda_0}^{n+1} x) (\lambda_0 - \lambda)^n$$
+\end{proof}
+
+Recall from complex analysis that $g \colon \C \to \C$ holomorphic, if $g$ is bounded then $g$ is constant. 
+
+\begin{theorem}
+    Let $V$ Banach over $\C$ and $T \in B(V, V)$ nonzero, then $\sigma(T) \ne \varnothing$. In other words, if $\sigma(T) = \varnothing$, then $T = 0$.    
+\end{theorem}
+
+\begin{proof}
+    Suppose that $\sigma(T) = \varnothing$, then $\rho(T) = \C$. Fix $x \in V$ and $f \in V^*$ and define $h \colon \C \to \C$ by $h(\lambda) = f(\R_\lambda x)$, 
+    we know that this is entire (analytic over $\C$). With 
+    \begin{align*}
+        \abs{h(\lambda)} &= \abs{f(R_\lambda x)} \\
+        &\le \norm{f} \cdot \norm{R_\lambda} \cdot \norm{x}
+    \end{align*} 
+    Assume that $\abs{\lambda} > 2 \norm{T}$, then $\norm{\frac{T}{\lambda}} < 1/2$, therefore 
+    \begin{align*}
+        \left(I - \frac{T}{\lambda}\right)^{-1} &= \sum_{n=0}^\infty \left(\frac{T}{\lambda}\right)^n \\
+        R_\lambda &=  (\lambda I - T)^{-1} \\
+        &= \frac{1}{\lambda} \sum_{n=0}^\infty \left(\frac{T}{\lambda}\right)^b 
+    \end{align*}
+    Therefore 
+    \begin{align*}
+        \norm{R_\lambda} &\le \frac{1}{\abs{\lambda}} \sum_{n=0}^\infty \sum_{n=0}^\infty \norm{(T/\lambda)^n} \\
+        &\le \frac{1}{\abs{\lambda}} \sum_{n=0}^\infty \norm{T/\lambda}^n \\
+        &\le \frac{2}{\abs{\lambda}}
+    \end{align*}
+    Then for $\abs{\lambda} < 2 \norm{T}$, we have 
+    $$\abs{h(\lambda)} \le \frac{2}{\abs{\lambda}} \cdot \norm{f} \cdot \norm{x} \to 0 \text{ as } \abs{\lambda} \to \infty$$
+    Now $h$ is entire bounded and goes to zero by Liouville, therefore 
+    $$h(\lambda) = 0, \quad \forall \lambda$$
+    Now let $\lambda \in \rho(T)$, given $x$ we have $f(R_\lambda x) = 0$ $\forall f \in V$, by Hahn-Banach we have that 
+    $$R_\lambda x = 0, \quad \forall x \in V$$
+    Then $R_\lambda = 0$, contradiction.
+\end{proof}
+
+\begin{remark}
+    If $V$ is a normed space (not necc Banach) and $T \in B(V, V)$, then we have $\rho(T)$ is the set of all $\lambda$ s.t. 
+    \begin{enumerate}[label = \roman*)]
+        \item $\lambda I - T$ injective. 
+        \item $R(\lambda I - T)$ is dense in $V$. 
+        \item $(\lambda I - T)^{-1} \colon R(\lambda I - T) \to V$ is bounded.
+    \end{enumerate}
+    In that case, we have $T \colon V \to V$ normed space, by completing it we get 
+    $$\tilde{V} \colon \tilde{V} \to \tilde{V}$$
+    With $\tilde{V}$ Banach, so 
+    $$\sigma(\tilde{T}) = \sigma(T)$$
+    In particular if $T$ is compact, then $\tilde{T}$ is compact. 
 \end{remark}
 
 \end{document}
